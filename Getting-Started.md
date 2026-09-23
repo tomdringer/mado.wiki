@@ -1,0 +1,141 @@
+# Getting Started
+
+Mado is a macOS terminal multiplexer with a sidebar task management panel, workspace switching, and a plugin system for custom tools.
+
+---
+
+## Installation
+
+Download the latest `.dmg` from the [releases page](https://github.com/tomdringer/mado/releases), open it, and drag **Mado.app** to your Applications folder.
+
+Mado requires macOS 13 or later.
+
+---
+
+## First launch
+
+On first launch Mado opens a single terminal pane using your default shell (`$SHELL`). No configuration is needed — it works out of the box.
+
+The sidebar is on the left. The first time you open it you will see three built-in panels:
+
+| Panel | What it does |
+|-------|-------------|
+| **Workspaces** | Switch between projects; each remembers its own pane layout |
+| **Priorities** | Pin high-priority tasks across all projects |
+| **Tasks** | Full task list powered by [Tasku](https://github.com/tomdringer/tasku) |
+
+The Tasks panel requires Tasku to be installed:
+
+```sh
+gem install tasku
+```
+
+---
+
+## Pane management
+
+| Action | Shortcut |
+|--------|----------|
+| Split right | `Cmd+D` |
+| Split down | `Cmd+Shift+D` |
+| Close pane | `Cmd+W` |
+| Focus left | `Cmd+Opt+H` or `Cmd+Opt+←` |
+| Focus right | `Cmd+Opt+L` or `Cmd+Opt+→` |
+| Focus up | `Cmd+Opt+K` or `Cmd+Opt+↑` |
+| Focus down | `Cmd+Opt+J` or `Cmd+Opt+↓` |
+
+Drag the dividers between panes to resize them. All shortcuts can be remapped in `config.toml`.
+
+---
+
+## Workspaces
+
+A workspace is a named project with its own pane layout and working directory. Mado saves and restores the layout automatically when you switch.
+
+To set up workspaces, run:
+
+```sh
+mado projects
+```
+
+This creates `~/.config/mado/projects.toml` (if it doesn't exist) and opens it in your editor. Add a section for each project:
+
+```toml
+default = "API"
+
+[API]
+path = "~/Projects/my-api"
+
+[WEB]
+path = "~/Projects/my-frontend"
+```
+
+The section name (`API`, `WEB`) is the workspace code. It must match the project code used in Tasku if you want the Tasks panel to filter automatically.
+
+---
+
+## Configuration
+
+Mado looks for `~/.config/mado/config.toml` on startup. The file does not need to exist on first launch — all settings have sensible defaults. Once you want to customise anything, run `mado config` to create it. Most settings take effect as soon as you save — no restart needed. To create it with commented defaults:
+
+```sh
+mado config
+```
+
+This opens the file in your editor. A minimal starting point:
+
+```toml
+theme        = "slate"       # any of the 22 built-in themes
+font_size    = 18.0
+font_family  = ""            # leave empty to use bundled Hack Nerd Font Mono
+shell        = ""            # leave empty to use $SHELL
+
+sidebar_width      = 380.0
+show_bottom_bar    = false
+tasku_position     = "top"   # "top", "left", or "right"
+
+[keybindings]
+split_right  = "cmd+d"
+split_down   = "cmd+shift+d"
+close_pane   = "cmd+w"
+focus_left   = "cmd+opt+h"
+focus_right  = "cmd+opt+l"
+focus_up     = "cmd+opt+k"
+focus_down   = "cmd+opt+j"
+```
+
+Changes to `config.toml` are applied live — no restart needed.
+
+---
+
+## Themes
+
+Mado ships with 22 themes based on [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors) palettes:
+
+`amber` `blue` `cyan` `emerald` `fuchsia` `gray` `green` `indigo` `lime` `neutral` `orange` `pink` `purple` `red` `rose` `sky` `slate` `stone` `teal` `violet` `yellow` `zinc`
+
+Set the theme in `config.toml`:
+
+```toml
+theme = "indigo"
+```
+
+To use [Starship](https://starship.rs/) with matching colours, add:
+
+```toml
+theme_starship = true
+```
+
+Mado will write a Starship config to `~/.config/mado/starship.toml` and set `STARSHIP_CONFIG` in all spawned shells.
+
+### Custom themes
+
+Create `~/.config/mado/themes/mytheme.toml` modelled on any file in the `themes/` directory of the repo, then set `theme = "mytheme"`.
+
+---
+
+## Next steps
+
+- [Configuration reference](Configuration) — every config.toml key documented
+- [Plugins](Plugins) — add custom sidebar panels using the pixel plugin protocol
+- [Themes](Themes) — create and share your own colour scheme
