@@ -118,6 +118,30 @@ Changes to `config.toml` are applied live — no restart needed.
 
 ---
 
+## Fonts
+
+Mado ships with [Hack Nerd Font Mono](https://github.com/ryanoasis/nerd-fonts) built in — no setup required. To use a different font, install it on your system and set `font_family` in `config.toml`:
+
+```toml
+font_family = "JetBrains Mono"
+```
+
+Note: `font_family` requires a restart to take effect.
+
+### Recommended fonts
+
+| Font | Notes |
+|------|-------|
+| Hack Nerd Font Mono | Built-in default, full Nerd Font icon support |
+| **JetBrains Mono** | Excellent clarity, highly recommended |
+| Fira Code | Good ligature support |
+| Cascadia Code | Microsoft's monospace, clean rendering |
+| SF Mono | Apple's monospace, ships with macOS |
+
+Any font installed on your system can be used. For Nerd Font icons in plugins and prompts, use a [Nerd Font](https://www.nerdfonts.com/) variant of your preferred font.
+
+---
+
 ## Themes
 
 Mado ships with 22 themes based on [Tailwind CSS](https://tailwindcss.com/docs/customizing-colors) palettes:
