@@ -10,6 +10,16 @@ Download the latest `.dmg` from the [releases page](https://github.com/tomdringe
 
 Mado requires macOS 13 or later.
 
+### CLI setup (optional)
+
+The `mado` command gives you access to `mado config`, `mado projects`, and other utilities from your terminal. To set it up:
+
+```sh
+sudo ln -sf "/Applications/Mado.app/Contents/MacOS/mado" /usr/local/bin/mado
+```
+
+You only need to do this once. If you installed via Homebrew, this is handled automatically.
+
 ---
 
 ## First launch
