@@ -4,6 +4,27 @@ Mado supports external plugins that render custom UI into sidebar panels. Plugin
 
 ---
 
+## Installing community plugins
+
+Community plugins are available at [github.com/tomdringer/mado-plugins](https://github.com/tomdringer/mado-plugins). Install them with the `mado plugin` command — no manual config editing required.
+
+```sh
+mado plugin install clock      # download and register a plugin
+mado plugin list               # show installed plugins
+mado plugin update clock       # update to the latest release
+mado plugin remove clock       # unregister and remove the binary
+```
+
+`mado plugin install` downloads the correct binary for your platform, places it in `~/.config/mado/plugins/`, and adds the entry to your `config.toml` automatically. Restart Mado to activate it.
+
+You can also install any plugin by its GitHub repo directly:
+
+```sh
+mado plugin install tomdringer/mado-clock
+```
+
+---
+
 ## Defining a plugin
 
 Add one or more `[[plugins]]` entries to `~/.config/mado/config.toml`:
