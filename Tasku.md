@@ -12,6 +12,16 @@ gem install tasku
 
 Requires Ruby 3.1 or later. Once installed, the `tasku` command is available in all Mado panes automatically.
 
+### Getting the latest version
+
+If `gem install tasku` installs an older version, build it directly from source:
+
+```bash
+git clone https://github.com/tomdringer/tasku.git
+cd tasku
+gem build tasku.gemspec && gem install tasku-*.gem
+```
+
 ---
 
 ## The Tasku panel
