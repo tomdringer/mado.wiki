@@ -4,6 +4,21 @@ Mado supports external plugins that render custom UI into sidebar panels. Plugin
 
 ---
 
+## Available plugins
+
+| Plugin | Description |
+|--------|-------------|
+| [AI](Plugin-AI) | Built-in Claude Code panel in the sidebar |
+| [Clock](Plugin-Clock) | Live clock with weather |
+| [World Time](Plugin-World-Time) | Current time across up to 4 cities |
+| [News Feed](News-Feed) | RSS/Atom feed reader |
+| [Pomodoro](Plugin-Pomodoro) | Pomodoro timer with circular progress ring |
+| [Timer](Plugin-Timer) | Workspace billing timer with CSV export |
+| [Stats](Plugin-Stats) | Tasku task statistics dashboard |
+| [Clipboard](Plugin-Clipboard) | Clipboard history manager |
+
+---
+
 ## Installing community plugins
 
 Community plugins are available at [github.com/tomdringer/mado-plugins](https://github.com/tomdringer/mado-plugins). Install them with the `mado plugin` command — no manual config editing required.
