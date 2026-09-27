@@ -21,7 +21,7 @@ This downloads the binary, registers the plugin in `~/.config/mado/plugins/news.
 | Key | Action |
 |-----|--------|
 | `↑` / `↓` | Move between articles |
-| `↵` | Open article in the Mado browser panel |
+| `→` | Open article in the Mado browser panel |
 | `←` | Return to the article list from the browser |
 | `r` | Refresh all feeds |
 
