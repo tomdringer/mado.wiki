@@ -197,5 +197,5 @@ Mado ships with Hack Nerd Font Mono built in, which includes all the glyphs used
 **Cmd+D / Cmd+W conflict with my browser.**
 Mado only captures those shortcuts when its window is focused. If Mado and a browser are both open, focus determines which app receives the shortcut. You can remap any shortcut in `config.toml` under `[keybindings]`.
 
-**Can I use Mado as my default terminal?**
-Yes — set it as the default terminal in macOS System Settings → General → Default web browser (select Mado). Alternatively, use the `mado` CLI to open it from anywhere once the CLI symlink is set up.
+**Can I use Mado as my primary terminal?**
+Yes — just add it to your Dock and open it like any other app. Set up the CLI symlink (`sudo ln -sf "/Applications/Mado.app/Contents/MacOS/mado" /usr/local/bin/mado`) so you can run `mado config`, `mado projects`, and plugin commands from other terminals too.
