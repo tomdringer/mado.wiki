@@ -2,6 +2,8 @@
 
 The News Feed plugin (`mado-news`) is a community plugin for Mado that aggregates RSS and Atom feeds into a single scrollable list in the sidebar. Articles open directly in the Mado browser panel with a single keypress.
 
+![News Feed plugin](images/news.png)
+
 ---
 
 ## Installation
