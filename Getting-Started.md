@@ -189,7 +189,7 @@ brew upgrade --cask mado
 Or download the latest `.dmg` from the [releases page](https://github.com/tomdringer/mado/releases) and drag the new app to Applications.
 
 **The sidebar panels are blank.**
-The Tasks panel requires Tasku to be installed (`gem install tasku`). Plugin panels require the plugin binary to be installed and signed — run `mado plugin install <name>`.
+The Tasks panel requires Tasku to be installed (`gem install tasku`). The Workspaces panel only shows tiles for projects that have at least one task with both a project name and a project code set. Plugin panels require the plugin binary to be installed and signed — run `mado plugin install <name>`.
 
 **My shell prompt doesn't look right.**
 Mado ships with Hack Nerd Font Mono built in, which includes all the glyphs used by common prompt frameworks. If your prompt uses a different Nerd Font variant, set `font_family` in `config.toml` to match the font you use in other terminals.
