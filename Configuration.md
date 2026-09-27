@@ -83,6 +83,22 @@ focus_down_alt  = "cmd+opt+down"
 
 ---
 
+## AI panel
+
+Mado has a built-in AI panel powered by Claude. To enable it, set your Anthropic API key in your shell profile (`~/.zshrc`, `~/.bashrc`, etc.):
+
+```sh
+export ANTHROPIC_API_KEY="sk-ant-..."
+```
+
+The panel opens via the AI button in the toolbar. Panel width is controlled by:
+
+```toml
+top_right_panel_width = 600.0
+```
+
+---
+
 ## Keybinding syntax
 
 Shortcuts are written as `modifier+key`. Valid modifiers:
