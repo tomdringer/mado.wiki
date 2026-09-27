@@ -96,5 +96,3 @@ There is no hard limit. Fetching many feeds slows the initial load — 10–20 i
 **Articles from one feed aren't showing up.**
 Check that the URL is a valid RSS or Atom feed (open it in a browser — it should show XML). Some feeds use redirects; follow the final URL and use that directly.
 
-**Can I have the panel in the right sidebar instead of the left?**
-Yes. Edit `~/.config/mado/plugins/news.toml` and change `position = "left"` to `position = "right"`. Restart Mado.
