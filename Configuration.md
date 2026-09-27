@@ -167,3 +167,32 @@ Add `show = false` to any project to remove it from the sidebar panels without d
 path = "~/Projects/old-app"
 show = false
 ```
+
+---
+
+## FAQ
+
+**I edited `config.toml` but nothing changed.**
+Most settings reload live — check that you saved the file. Settings that require a restart are: `plugins`, `shell`, `font_family`, `tasku_position`, and `disable_*`.
+
+**How do I reset config to defaults?**
+Delete or rename `~/.config/mado/config.toml`. Mado will use built-in defaults on next launch. Run `mado config` to recreate the file with commented-out defaults.
+
+**My keybinding conflicts with a system shortcut.**
+macOS system shortcuts take priority. If `Cmd+D` is claimed by another app, remap the Mado binding:
+```toml
+[keybindings]
+split_right = "ctrl+shift+d"
+```
+
+**Can I have multiple config files for different setups?**
+Not directly. The config path is fixed at `~/.config/mado/config.toml`. To switch between setups you can symlink the file to different versions.
+
+**The browser panel is too narrow.**
+Adjust `browser_panel_width` in `config.toml`. It takes effect immediately on save:
+```toml
+browser_panel_width = 900.0
+```
+
+**Where is the projects file?**
+At `~/.config/mado/projects.toml`. Run `mado projects` to open it in your editor.

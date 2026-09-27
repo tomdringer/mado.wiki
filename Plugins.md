@@ -113,6 +113,8 @@ Supported actions:
 |------|--------|
 | `{"action":"paste"}` | Mado reads the clipboard and sends a `paste` event back to the plugin |
 | `{"action":"notify","title":"My Plugin","message":"Done!"}` | Sends a macOS notification. `title` defaults to `"Mado"` if omitted |
+| `{"action":"navigate","url":"https://..."}` | Opens the URL in the Mado browser panel, making it visible if hidden. Only `http://` and `https://` URLs are accepted |
+| `{"action":"browser_back"}` | Navigates the browser panel back in history |
 
 ---
 
@@ -275,3 +277,39 @@ The `mado-claude` command uses [Claude Code](https://claude.ai/code) — install
 - **Flush after every write** — buffered output will not reach Mado until the buffer fills.
 - **Handle missing events gracefully** — future Mado versions may add new event types. Ignore unknown `type` values.
 - **Watch for `workspace` events** — use them to scope the plugin's display to the current project.
+
+---
+
+## FAQ
+
+**My plugin panel is blank after install.**
+macOS kills unsigned binaries spawned by a signed app. After installing a plugin binary, it must be signed:
+```sh
+codesign --force --sign "Developer ID Application: Your Name (TEAMID)" ~/.config/mado/plugins/<name>
+```
+`mado plugin install` handles this automatically. If you copied a binary manually, sign it yourself. The symptom of a missing signature is a blank panel with no output (exit code 137 / SIGKILL).
+
+**How do I update a plugin?**
+```sh
+mado plugin update <name>
+```
+This fetches the latest GitHub release, replaces the binary, and re-signs it. Restart Mado after updating.
+
+**Can I write a plugin in any language?**
+Yes. The protocol is just binary stdin/stdout — any language that can do binary I/O works. Python, Go, Swift, JavaScript (via Bun or Node), and shell scripts are all viable options.
+
+**My pixel plugin receives key events but modifier keys insert garbage.**
+Slint fires key events for bare modifier keypresses using private Unicode codepoints. Mado filters these before forwarding, but if you are building a plugin that handles keys internally, filter out strings that are a single character in the range `\u{0010}`–`\u{0019}`.
+
+**How do I open a URL from a plugin?**
+Send a MACT action message:
+```json
+{"action":"navigate","url":"https://example.com"}
+```
+Mado opens the URL in the browser panel and makes the panel visible.
+
+**Can a plugin show macOS notifications?**
+Yes — send a MACT action:
+```json
+{"action":"notify","title":"My Plugin","message":"Task complete"}
+```

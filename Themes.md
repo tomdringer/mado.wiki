@@ -175,3 +175,34 @@ If you manage your own Starship config, leave `theme_starship = false` (the defa
 - Copy a built-in theme file from `~/.config/mado/themes/` as a starting point. Built-in themes ship inside the app bundle.
 - All hex values accept 6-digit `#RRGGBB` format. 3-digit shorthand and 8-digit `#RRGGBBAA` are not currently supported.
 - If a key is missing from your custom theme, Mado falls back to the `gray` built-in defaults for that value.
+
+---
+
+## FAQ
+
+**My custom theme isn't being picked up.**
+Check that the file is in `~/.config/mado/themes/` (not a subdirectory) and that `theme` in `config.toml` matches the filename without `.toml`. Mado reloads themes on config save — if the name is correct, save `config.toml` again to trigger a reload.
+
+**I switched themes but the terminal colours didn't change.**
+Terminal colours come from the `[terminal]` and `[terminal.ansi]` sections. If those are missing from your custom theme, Mado falls back to `gray` defaults for the terminal palette. Add the full `[terminal]` block to your theme file.
+
+**Where are the built-in theme files?**
+They ship inside the app bundle. To get a copy to use as a starting point:
+```sh
+cp /Applications/Mado.app/Contents/Resources/themes/slate.toml \
+   ~/.config/mado/themes/my-theme.toml
+```
+Then edit `my-theme.toml` and set `theme = "my-theme"` in `config.toml`.
+
+**Does Mado automatically switch between light and dark themes?**
+Not automatically. You can switch themes manually at any time via `config.toml` — changes apply instantly.
+
+**Can I share my theme?**
+Yes — the `.toml` file is self-contained. Share it directly or submit a pull request to the [mado-themes community repo](https://github.com/tomdringer/mado-themes) (coming soon).
+
+**My Starship prompt colours don't match the theme.**
+Enable the integration in `config.toml`:
+```toml
+theme_starship = true
+```
+This writes `~/.config/mado/starship.toml` and sets `STARSHIP_CONFIG` in all spawned shells. If you manage your own Starship config, leave this off to avoid conflicts.

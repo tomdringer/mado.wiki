@@ -173,3 +173,29 @@ Create `~/.config/mado/themes/mytheme.toml` modelled on any file in the `themes/
 - [Configuration reference](Configuration) — every config.toml key documented
 - [Plugins](Plugins) — add custom sidebar panels using the pixel plugin protocol
 - [Themes](Themes) — create and share your own colour scheme
+
+---
+
+## FAQ
+
+**Mado opens without focus — my typing goes nowhere.**
+Click the window once to focus it, or press `Cmd+Tab` to bring Mado to the front. This is a known macOS quirk with apps that open from the dock on first launch.
+
+**How do I update Mado?**
+If you installed via Homebrew:
+```sh
+brew upgrade --cask mado
+```
+Or download the latest `.dmg` from the [releases page](https://github.com/tomdringer/mado/releases) and drag the new app to Applications.
+
+**The sidebar panels are blank.**
+The Tasks panel requires Tasku to be installed (`gem install tasku`). Plugin panels require the plugin binary to be installed and signed — run `mado plugin install <name>`.
+
+**My shell prompt doesn't look right.**
+Mado ships with Hack Nerd Font Mono built in, which includes all the glyphs used by common prompt frameworks. If your prompt uses a different Nerd Font variant, set `font_family` in `config.toml` to match the font you use in other terminals.
+
+**Cmd+D / Cmd+W conflict with my browser.**
+Mado only captures those shortcuts when its window is focused. If Mado and a browser are both open, focus determines which app receives the shortcut. You can remap any shortcut in `config.toml` under `[keybindings]`.
+
+**Can I use Mado as my default terminal?**
+Yes — set it as the default terminal in macOS System Settings → General → Default web browser (select Mado). Alternatively, use the `mado` CLI to open it from anywhere once the CLI symlink is set up.

@@ -202,3 +202,35 @@ tasku sql "SELECT * FROM tasks WHERE status = 'todo'"
 ```
 
 From within the Mado panel, the SQL command is accessible from the panel's action buttons.
+
+---
+
+## FAQ
+
+**The Tasku panel shows nothing.**
+Tasku must be installed (`gem install tasku`). If it is installed but the panel is blank, open a terminal pane and run `tasku list` to check for errors. A common cause is a Ruby version issue — Tasku requires Ruby 3.1+.
+
+**Tasks from the wrong project are showing.**
+The workspace code in `projects.toml` must match your Tasku project name. If the names differ, add a `project` key:
+```toml
+[API]
+path    = "~/Projects/my-api"
+project = "My API"
+```
+
+**I added a task but the panel still shows the old list.**
+The panel refreshes automatically, but there can be a short delay. Press `r` in the panel or switch workspaces and back to force a refresh. If `tasku add` was run outside of Mado, a panel refresh (`q` then reopen) will pick it up.
+
+**How do I change which columns are shown?**
+Use `tasku config set` to toggle columns:
+```bash
+tasku config set col_project off
+tasku config set col_category off
+```
+Changes take effect on the next panel refresh.
+
+**Tasku Cloud sync isn't pulling my tasks.**
+Run `tasku cloud status` to check authentication. If you recently reset or changed devices, re-run `tasku cloud login <token>`. Sync is triggered manually with `tasku cloud sync` — it does not run automatically in the background.
+
+**Can I use Tasku without the Mado panel?**
+Yes — Tasku is a standalone CLI tool. All `tasku` commands work in any terminal, inside or outside of Mado.
