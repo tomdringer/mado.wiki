@@ -178,6 +178,9 @@ Useful settings for the Mado panel:
 | `col_priority` | `on` | Show/hide the priority column |
 | `col_status` | `on` | Show/hide the status column |
 | `col_due` | `on` | Show/hide the due date column |
+| `bar_project` | `on` | Show/hide the project colour indicator on the left of each row |
+| `bar_priority` | `on` | Show/hide the priority colour indicator on the left of each row |
+| `bar_status` | `on` | Show/hide the status colour indicator on the left of each row |
 
 ---
 
@@ -222,10 +225,18 @@ project = "My API"
 The panel refreshes automatically, but there can be a short delay. Press `r` in the panel or switch workspaces and back to force a refresh. If `tasku add` was run outside of Mado, a panel refresh (`q` then reopen) will pick it up.
 
 **How do I change which columns are shown?**
-Use `tasku config set` to toggle columns:
+Use `tasku config set` to toggle columns. Note that the panel also auto-hides columns when the sidebar is too narrow to fit them all — widening the sidebar will bring them back.
 ```bash
-tasku config set col_project off
+tasku config set col_priority off
 tasku config set col_category off
+```
+
+**How do I hide the coloured bars on the left of each row?**
+Those are controlled separately from columns:
+```bash
+tasku config set bar_project off
+tasku config set bar_priority off
+tasku config set bar_status off
 ```
 Changes take effect on the next panel refresh.
 
