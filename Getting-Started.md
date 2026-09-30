@@ -1,16 +1,18 @@
 # Getting Started
 
-Mado is a macOS terminal multiplexer with a sidebar task management panel, workspace switching, and a plugin system for custom tools.
+Mado is a terminal multiplexer with a sidebar task management panel, workspace switching, and a plugin system for custom tools. It runs on macOS and Linux.
 
 ---
 
 ## Installation
 
+### macOS
+
 Download the latest `.dmg` from the [releases page](https://github.com/tomdringer/mado/releases), open it, and drag **Mado.app** to your Applications folder.
 
 Mado requires macOS 13 or later.
 
-### CLI setup (optional)
+#### CLI setup (optional)
 
 The `mado` command gives you access to `mado config`, `mado projects`, and other utilities from your terminal. To set it up:
 
@@ -19,6 +21,30 @@ sudo ln -sf "/Applications/Mado.app/Contents/MacOS/mado" /usr/local/bin/mado
 ```
 
 You only need to do this once. If you installed via Homebrew, this is handled automatically.
+
+### Linux
+
+Packages are available from the [releases page](https://github.com/tomdringer/mado/releases).
+
+**Debian / Ubuntu (arm64):**
+```sh
+wget https://github.com/tomdringer/mado/releases/latest/download/mado_0.0.3-1_arm64.deb
+sudo dpkg -i mado_0.0.3-1_arm64.deb
+```
+
+**Fedora / RHEL (aarch64):**
+```sh
+sudo rpm -i https://github.com/tomdringer/mado/releases/latest/download/mado-0.0.3-1.aarch64.rpm
+```
+
+**Raw binary (any distro):**
+```sh
+wget https://github.com/tomdringer/mado/releases/latest/download/mado-0.0.3-linux.tar.gz
+tar -xzf mado-0.0.3-linux.tar.gz
+sudo mv mado mado-webview /usr/local/bin/
+```
+
+Linux requires GTK 3 and WebKitGTK 2.40 or later (`libwebkit2gtk-4.1` on Debian/Ubuntu, `webkit2gtk4.1` on Fedora).
 
 ---
 
@@ -198,4 +224,4 @@ Mado ships with Hack Nerd Font Mono built in, which includes all the glyphs used
 Mado only captures those shortcuts when its window is focused. If Mado and a browser are both open, focus determines which app receives the shortcut. You can remap any shortcut in `config.toml` under `[keybindings]`.
 
 **Can I use Mado as my primary terminal?**
-Yes — just add it to your Dock and open it like any other app. Set up the CLI symlink (`sudo ln -sf "/Applications/Mado.app/Contents/MacOS/mado" /usr/local/bin/mado`) so you can run `mado config`, `mado projects`, and plugin commands from other terminals too.
+Yes. On macOS, add it to your Dock and set up the CLI symlink (`sudo ln -sf "/Applications/Mado.app/Contents/MacOS/mado" /usr/local/bin/mado`). On Linux, the binary is already in `/usr/local/bin` after installation. Run `mado config` and `mado projects` to configure it.
