@@ -26,25 +26,23 @@ You only need to do this once. If you installed via Homebrew, this is handled au
 
 Packages are available from the [releases page](https://github.com/tomdringer/mado/releases).
 
-**Debian / Ubuntu (arm64):**
-```sh
-wget https://github.com/tomdringer/mado/releases/latest/download/mado_0.0.3-1_arm64.deb
-sudo dpkg -i mado_0.0.3-1_arm64.deb
-```
+Download the package for your architecture from the [releases page](https://github.com/tomdringer/mado/releases/latest).
 
-**Fedora / RHEL (aarch64):**
+**Debian / Ubuntu:**
 ```sh
-sudo rpm -i https://github.com/tomdringer/mado/releases/latest/download/mado-0.0.3-1.aarch64.rpm
+sudo dpkg -i mado_*_amd64.deb   # Intel/AMD
+sudo dpkg -i mado_*_arm64.deb   # ARM
 ```
 
 **Raw binary (any distro):**
 ```sh
-wget https://github.com/tomdringer/mado/releases/latest/download/mado-0.0.3-linux.tar.gz
-tar -xzf mado-0.0.3-linux.tar.gz
-sudo mv mado mado-webview /usr/local/bin/
+tar -xzf mado-*-linux-x86_64.tar.gz   # Intel/AMD
+tar -xzf mado-*-linux-aarch64.tar.gz  # ARM
+cd mado-*-linux-*/
+./install.sh
 ```
 
-Linux requires GTK 3 and WebKitGTK 2.40 or later (`libwebkit2gtk-4.1` on Debian/Ubuntu, `webkit2gtk4.1` on Fedora).
+Linux requires GTK 3 and WebKitGTK 2.40 or later (`libwebkit2gtk-4.1` on Debian/Ubuntu).
 
 ---
 
