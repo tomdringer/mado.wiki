@@ -161,6 +161,7 @@ path   = "~/Projects/my-frontend"
 icon   = "web"
 task   = "npm run dev"
 deploy = "npm run build"
+url    = "http://localhost:3000"
 ```
 
 | Key | Description |
@@ -169,8 +170,15 @@ deploy = "npm run build"
 | `icon` | Sidebar icon preset: `terminal`, `web`, `mobile`, `design`, `data`, `docs` |
 | `task` | Command run by the bottom-bar play button |
 | `deploy` | Command run by the bottom-bar deploy button |
+| `url` | URL opened in the browser panel when the globe button is clicked — typically a local dev server (e.g. `http://localhost:3000`) |
 | `show` | Set to `false` to hide the project from the Workspaces and Priorities panels (default: `true`) |
 | `default` | Top-level key — workspace code to activate on launch |
+
+### Globe button / local dev server
+
+When a project has a `url` configured, a globe button appears in the runner sidebar alongside the play/stop/restart/deploy buttons. Clicking it opens that URL in the native browser panel; clicking again closes it. The button is highlighted while the panel is open.
+
+This is useful for local dev servers — start your server with the play button, then click the globe to preview the site without leaving Mado.
 
 The section name (`API`, `WEB`) must match the project code used in Tasku for automatic task filtering.
 
