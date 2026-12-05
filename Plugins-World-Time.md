@@ -67,8 +67,4 @@ Day is shown for hours 6–19 in the city's local time, night otherwise.
 Just define 2 `[[cities]]` blocks. The panel scales to however many cities you configure (up to 4).
 
 **The panel is blank on Linux.**
-The plugin requires a system font. Install one if missing — on Arch/Omarchy:
-```sh
-sudo pacman -S ttf-dejavu
-```
-On Debian/Ubuntu: `sudo apt install fonts-dejavu`.
+The plugin needs the DejaVu Sans system font. See [Fonts for sidebar plugins](Getting-Started#fonts-for-sidebar-plugins).

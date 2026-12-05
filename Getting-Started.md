@@ -44,6 +44,18 @@ cd mado-*-linux-*/
 
 Linux requires GTK 3 and WebKitGTK 2.40 or later (`libwebkit2gtk-4.1` on Debian/Ubuntu).
 
+#### Fonts for sidebar plugins
+
+The Mado terminal has its own font built in, but some sidebar plugins (such as Clock and World Time) draw text with a system font, **DejaVu Sans**. Without it, they exit at startup and their panel stays blank. Minimal installs, Omarchy included, don't come with it:
+
+```sh
+sudo pacman -S ttf-dejavu          # Arch / Omarchy
+sudo apt install fonts-dejavu      # Debian / Ubuntu
+sudo dnf install dejavu-sans-fonts # Fedora
+```
+
+Restart Mado afterwards.
+
 ---
 
 ## First launch
